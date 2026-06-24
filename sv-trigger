@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+import os, socket
+rt = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect(f"{rt}/strixvoice.sock"); s.sendall(b"go"); s.close()

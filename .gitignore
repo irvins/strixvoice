@@ -1,0 +1,5 @@
+.venv/
+.venv-wake/
+config.env
+__pycache__/
+*.pyc

@@ -1,0 +1,13 @@
+[Unit]
+Description=strixvoice shared faster-whisper STT service
+After=default.target
+
+[Service]
+WorkingDirectory=@REPO@
+EnvironmentFile=@REPO@/config.env
+ExecStart=/bin/sh -c "@REPO@/.venv/bin/python -m uvicorn whisper_server:app --host 0.0.0.0 --port $SV_WHISPER_PORT"
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

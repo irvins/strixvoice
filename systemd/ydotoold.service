@@ -1,0 +1,10 @@
+[Unit]
+Description=ydotoold input injection daemon (strixvoice)
+
+[Service]
+ExecStart=/usr/bin/ydotoold -p %t/.ydotool_socket
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

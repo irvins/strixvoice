@@ -1,0 +1,14 @@
+[Unit]
+Description=strixvoice wake-word listener (openWakeWord)
+After=strixvoice.service
+Wants=strixvoice.service
+
+[Service]
+WorkingDirectory=@REPO@
+EnvironmentFile=@REPO@/config.env
+ExecStart=@REPO@/.venv-wake/bin/python @REPO@/wake.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

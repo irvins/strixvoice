@@ -1,0 +1,15 @@
+[Unit]
+Description=strixvoice voice dictation daemon
+After=strixy-whisper.service ydotoold.service
+Wants=strixy-whisper.service ydotoold.service
+
+[Service]
+WorkingDirectory=@REPO@
+EnvironmentFile=@REPO@/config.env
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=@REPO@/.venv/bin/python @REPO@/daemon.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
